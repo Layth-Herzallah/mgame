@@ -317,7 +317,7 @@ const left=()=>Math.max(0,voteMs()-Math.max(0,Date.now()-vs.t));
 const stamp=()=>{const g=H.g,k=[];if(g?.ph==='vote')k.push(vkey(g));if(g?.ph==='night'&&g.ni)k.push(nk(g.ni));if(g?.def)k.push(g.def.id);if(g?.tt?.on)k.push(g.tt.id);
  const o=H.z||{};if(room)H.z=Object.fromEntries(k.map(i=>[i,o[i]||room.now()]));return H.z||{}},
  began=i=>{const z=V()?.z?.[i],n=Date.now();return Number.isFinite(z)&&room?Math.min(n,z-room.now()+n):n};
-const pubRoom=()=>H&&({z:stamp(),code:H.code,nr:H.nr?1:0,fo:H.fo?1:0,lock:H.lock,ov:!!H.ov,vm:H.vm||1,vt:H.vt||20,dt:H.dt||30,nt:H.nt||15,ck:H.ck||2,cnt:H.cnt,seats:H.seats,rid:H.rid,epk:H.epk,no:H.no.slice(-6),g:H.g||null});
+const pubRoom=()=>H&&({z:stamp(),code:H.code,nr:H.nr?1:0,fo:H.fo?1:0,lock:H.lock,ov:!!H.ov,vm:H.vm||1,vt:H.vt||20,dt:H.dt||30,nt:H.nt||15,ck:H.ck||2,cnt:H.cnt,seats:H.seats,rid:H.rid,epk:H.epk,no:H.no.slice(-12),g:H.g||null});
 /* the seats in order, starting from seat n */
 const ring=(l,n)=>[...l.filter(s=>s.n>=n),...l.filter(s=>s.n<n)],vkey=g=>g.vid+(g.tr?'-'+g.tr:'');
 const newGame=()=>({r:1,ph:'talk',vid:'',vn:0,st:0,tr:0,voted:0,of:0,tal:[],who:[],hs:[],last:0}),alive=r=>r.seats.filter(s=>!s.o),by=(r,n)=>r.seats.find(s=>s.n===n),put=(i,h)=>{const e=$(i);if(e.h!==h){e.h=h;e.innerHTML=h}};
@@ -444,7 +444,8 @@ function showResult(){
 function leaves(n,round){const s=by(H,n);if(!s)return;s.o=s.o||round;if(H.deck)s.k=H.deck[n-1]}
 function nextRound(n){
  const s=n&&by(H,n),g=H.g,mine1=g.ph==='res'&&g.tal.find(t=>t[0]===n&&t[1]===g.tal[0][1]),vb=mine1?{k:mine1[1],of:g.voted,w:g.who.filter(t=>t[1]===n).map(t=>t[0])}:null;if(s)leaves(n,g.r);
- Object.assign(g,{r:g.r+1,ph:'talk',look:0,lk:[],tt:null,tl:[],vid:'',vn:0,voted:0,tal:[],who:[],def:null,sum:null,sil:0,last:n||0,fr:s&&H.deck&&H.fl===n?n:0});if(H.fl===n)H.fl=0;H.votes={};H.vc={};pick=0;
+ Object.assign(g,{r:g.r+1,ph:'talk',look:0,lk:[],tt:null,tl:[],vid:'',vn:0,voted:0,tal:[],who:[],def:null,sum:null,sil:0,last:n||0,fr:vb&&H.deck&&H.fl===n?n:0});if(n&&H.fl===n){H.fl=0;g.fu=2}   // the flower counts only when he is voted out
+ H.votes={};H.vc={};pick=0;
  if(s&&H.deck)return reveal(n,'night',vb);
  startNight()}
 /* everyone sees the card of whoever was removed, until the host goes on */
